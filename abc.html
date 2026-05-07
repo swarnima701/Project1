@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Royal Attar - Luxury Perfume Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f0f0f;
+      color:white;
+    }
+
+    a{
+      text-decoration:none;
+      color:white;
+    }
+
+    .navbar{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.85);
+      backdrop-filter:blur(10px);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:700;
+      color:#d4af37;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    .nav-links a:hover{
+      color:#d4af37;
+    }
+
+    .hero{
+      width:100%;
+      height:100vh;
+      background:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      padding:0 8%;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.6);
+      top:0;
+      left:0;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      max-width:650px;
+    }
+
+    .hero-content h1{
+      font-size:70px;
+      line-height:80px;
+      margin-bottom:20px;
+      color:#fff;
+    }
+
+    .hero-content span{
+      color:#d4af37;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      margin-bottom:30px;
+      color:#ddd;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:#d4af37;
+      color:black;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:white;
+      transform:scale(1.05);
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:45px;
+      margin-bottom:50px;
+      color:#d4af37;
+    }
+
+    .products{
+      padding:100px 8%;
+      background:#111;
+    }
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .product-card{
+      background:#1a1a1a;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.4s;
+      border:1px solid #2c2c2c;
+    }
+
+    .product-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(212,175,55,0.4);
+    }
+
+    .product-card img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+    }
+
+    .product-info{
+      padding:20px;
+    }
+
+    .product-info h3{
+      font-size:24px;
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:#d4af37;
+      font-size:22px;
+      font-weight:600;
+      margin-bottom:15px;
+    }
+
+    .rating{
+      margin-bottom:15px;
+      color:gold;
+    }
+
+    .add-cart{
+      width:100%;
+      padding:14px;
+      border:none;
+      background:#d4af37;
+      color:black;
+      font-weight:600;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .add-cart:hover{
+      background:white;
+    }
+
+    .about{
+      padding:100px 8%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:50px;
+      align-items:center;
+      background:#0f0f0f;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:20px;
+    }
+
+    .about-content h2{
+      font-size:50px;
+      color:#d4af37;
+      margin-bottom:20px;
+    }
+
+    .about-content p{
+      line-height:30px;
+      color:#ccc;
+    }
+
+    .contact{
+      padding:100px 8%;
+      background:#111;
+    }
+
+    .contact-box{
+      max-width:700px;
+      margin:auto;
+      background:#1a1a1a;
+      padding:40px;
+      border-radius:20px;
+    }
+
+    .contact-box input,
+    .contact-box textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:20px;
+      border:none;
+      border-radius:10px;
+      background:#2a2a2a;
+      color:white;
+      font-size:16px;
+    }
+
+    .contact-box button{
+      width:100%;
+      padding:15px;
+      background:#d4af37;
+      border:none;
+      border-radius:10px;
+      font-size:18px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      background:black;
+      color:#aaa;
+    }
+
+    .cart-box{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:#d4af37;
+      color:black;
+      padding:15px 20px;
+      border-radius:50px;
+      font-weight:700;
+      z-index:999;
+    }
+
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:45px;
+        line-height:55px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div class="logo">Royal Attar</div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Luxury <span>Attar</span> Collection</h1>
+      <p>
+        Discover premium long-lasting attars crafted with elegance,
+        tradition, and luxury fragrance oils.
+      </p>
+
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+
+    <h2 class="section-title">Best Selling Attars</h2>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1974&auto=format&fit=crop">
+        <div class="product-info">
+          <h3>Oud Royal</h3>
+          <div class="price">₹1499</div>
+          <div class="rating">★★★★★</div>
+        <!-- REPLACE YOUR OLD ADD TO CART BUTTON WITH THIS -->
+
+<button class="add-cart"
+onclick="buyNow('Oud Royal',1499)">
+Buy Now
+</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1974&auto=format&fit=crop">
+        <div class="product-info">
+          <h3>Golden Musk</h3>
+          <div class="price">₹999</div>
+          <div class="rating">★★★★★</div>
+          <!-- REPLACE YOUR OLD ADD TO CART BUTTON WITH THIS -->
+
+<button class="add-cart"
+onclick="buyNow('Oud Royal',1499)">
+Buy Now
+</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1974&auto=format&fit=crop">
+        <div class="product-info">
+          <h3>Rose Essence</h3>
+          <div class="price">₹799</div>
+          <div class="rating">★★★★★</div>
+         <!-- REPLACE YOUR OLD ADD TO CART BUTTON WITH THIS -->
+
+<button class="add-cart"
+onclick="buyNow('Oud Royal',1499)">
+Buy Now
+</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1615634262417-d0bd4d4d5b13?q=80&w=1974&auto=format&fit=crop">
+        <div class="product-info">
+          <h3>Black Amber</h3>
+          <div class="price">₹1299</div>
+          <div class="rating">★★★★★</div>
+          <!-- REPLACE YOUR OLD ADD TO CART BUTTON WITH THIS -->
+
+<button class="add-cart"
+onclick="buyNow('Oud Royal',1499)">
+Buy Now
+</button>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="about" id="about">
+
+    <img src="https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=1974&auto=format&fit=crop">
+
+    <div class="about-content">
+      <h2>About Our Brand</h2>
+
+      <p>
+        Royal Attar offers premium luxury fragrances inspired by Arabian elegance.
+        Our handcrafted attars are alcohol-free, long-lasting, and made using
+        high-quality natural ingredients.
+        Experience royalty in every drop.
+      </p>
+
+    </div>
+
+  </section>
+
+ <!-- CONTACT SECTION -->
+
+<section class="contact" id="contact">
+
+  <h2 class="section-title">Contact Us</h2>
+
+  <div class="contact-box">
+
+    <!-- YOUR CONTACT DETAILS -->
+
+    <h3 style="margin-bottom:20px;color:#d4af37;">Get In Touch</h3>
+
+    <p style="margin-bottom:15px;font-size:18px;">
+      📞 Phone: +91 9876543210
+    </p>
+
+    <p style="margin-bottom:25px;font-size:18px;">
+      📧 Email: royalattar@gmail.com
+    </p>
+
+    <!-- CONTACT FORM -->
+
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="5" placeholder="Your Message"></textarea>
+
+    <button>Send Message</button>
+
+  </div>
+
+</section>
+<!-- CONTACT SECTION -->
+
+<section class="contact" id="contact">
+
+  <h2 class="section-title">Contact Us</h2>
+
+  <div class="contact-box">
+
+    <h3 style="margin-bottom:20px;color:#d4af37;">Get In Touch</h3>
+
+    <p style="margin-bottom:15px;font-size:18px;">
+      📞 Phone: +91 9876543210
+    </p>
+
+    <p style="margin-bottom:25px;font-size:18px;">
+      📧 Email: royalattar@gmail.com
+    </p>
+
+    <!-- FORM -->
+
+    <form action="https://formsubmit.co/swarnimaparul@gmail.com" method="POST">
+
+      <input type="text" name="name" placeholder="Your Name" required>
+
+      <input type="email" name="email" placeholder="Your Email" required>
+
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+      <!-- HIDDEN SETTINGS -->
+
+      <input type="hidden" name="_captcha" value="false">
+
+      <input type="hidden" name="_next" value="https://yourwebsite.com/thankyou.html">
+
+      <!-- BUTTON -->
+
+      <button type="submit">Send Message</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+  <footer>
+    © 2026 Royal Attar | All Rights Reserved
+  </footer>
+
+  <div class="cart-box">
+    Cart: <span id="cart-count">0</span>
+  </div>
+
+  <script>
+
+    let cart = 0;
+
+    function addToCart(){
+      cart++;
+      document.getElementById('cart-count').innerText = cart;
+      alert("Product Added To Cart");
+    }
+
+  </script>
+<!-- ADD THIS CODE JUST BEFORE </body> TAG -->
+
+<!-- Falling Roses Animation -->
+<div class="roses-container"></div>
+
+<style>
+
+  /* ROSE PETALS ANIMATION */
+
+  .roses-container{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+  }
+
+  .rose{
+    position:absolute;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+    opacity:0.8;
+  }
+
+  @keyframes fall{
+
+    0%{
+      transform:
+      translateY(-100px)
+      rotate(0deg);
+      opacity:1;
+    }
+
+    100%{
+      transform:
+      translateY(120vh)
+      rotate(360deg);
+      opacity:0;
+    }
+
+  }
+
+</style>
+
+<script>
+
+  const rosesContainer = document.querySelector(".roses-container");
+
+  function createRose(){
+
+    const rose = document.createElement("div");
+
+    rose.classList.add("rose");
+
+    // ROSE + PETAL EMOJIS
+    const flowers = ["🌹","🌺","🌸","💮","🥀"];
+
+    rose.innerHTML =
+      flowers[Math.floor(Math.random() * flowers.length)];
+
+    // RANDOM POSITION
+    rose.style.left = Math.random() * 100 + "vw";
+
+    // RANDOM SIZE
+    rose.style.fontSize =
+      Math.random() * 20 + 20 + "px";
+
+    // RANDOM SPEED
+    rose.style.animationDuration =
+      Math.random() * 5 + 5 + "s";
+
+    // RANDOM OPACITY
+    rose.style.opacity =
+      Math.random();
+
+    rosesContainer.appendChild(rose);
+
+    // REMOVE AFTER FALL
+    setTimeout(() => {
+      rose.remove();
+    }, 10000);
+
+  }
+
+  // CONTINUOUS FLOWERS
+  setInterval(createRose, 300);
+
+</script>
+<!-- ADD THIS SCRIPT BEFORE </body> -->
+
+<script>
+
+function buyNow(productName, price){
+
+    // YOUR WHATSAPP NUMBER
+    // CHANGE THIS NUMBER TO YOUR OWN
+    let phoneNumber = "9696899100";
+
+    // MESSAGE
+    let message =
+`Hello Royal Attar,
+I want to order:
+
+Product: ${productName}
+Price: ₹${price}
+
+Please share payment details.`;
+
+    // WHATSAPP LINK
+    let whatsappURL =
+`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+    // OPEN WHATSAPP
+    window.open(whatsappURL, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+    
