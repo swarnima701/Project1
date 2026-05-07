@@ -616,6 +616,108 @@ Please share payment details.`;
 }
 
 </script>
+<!-- ADD THIS CODE JUST BEFORE </body> -->
+
+<!-- CALL BUTTON -->
+<a href="tel:9696899100" class="call-button">
+
+  <div class="call-icon">
+    📞
+  </div>
+
+  <span>Call Now</span>
+
+</a>
+
+<style>
+
+  .call-button{
+
+    position:fixed;
+    bottom:90px;
+    right:20px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:#25D366;
+    color:white;
+
+    padding:14px 22px;
+
+    border-radius:50px;
+
+    font-size:18px;
+    font-weight:600;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+
+    z-index:9999;
+
+    transition:0.3s;
+
+    animation:pulse 2s infinite;
+
+  }
+
+  .call-button:hover{
+
+    transform:scale(1.08);
+    background:#1ebe5d;
+
+  }
+
+  .call-icon{
+
+    width:45px;
+    height:45px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:white;
+    color:#25D366;
+
+    border-radius:50%;
+
+    font-size:22px;
+
+  }
+
+  @keyframes pulse{
+
+    0%{
+      box-shadow:0 0 0 0 rgba(37,211,102,0.7);
+    }
+
+    70%{
+      box-shadow:0 0 0 20px rgba(37,211,102,0);
+    }
+
+    100%{
+      box-shadow:0 0 0 0 rgba(37,211,102,0);
+    }
+
+  }
+
+  @media(max-width:768px){
+
+    .call-button{
+
+      bottom:85px;
+      right:15px;
+
+      padding:12px 18px;
+
+      font-size:16px;
+
+    }
+
+  }
+
+</style>
 
 </body>
 </html>
